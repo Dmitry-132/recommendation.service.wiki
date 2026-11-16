@@ -1,0 +1,63 @@
+```mermaid
+flowchart TD
+    TGUser["Пользователь (Telegram)"]
+    Manager["Менеджер"]
+    ExtAPI["Внешняя система (API)"]
+
+    TelegramApi("Telegram API")
+ 
+    PG[("PostgreSQL (Rules)")]
+    H2[("H2 (Users and Transactions)")]
+
+    subgraph Service["Recommendation Service"]
+        TGListener["TelegramBotUpdatesListener"]
+        TGService["TelegramBotService"]
+        RecController["RecommendationController"]
+        RuleController["RuleController"]
+        
+        RecService["RecommendationService"]
+        RuleEngine["RuleEngineService"]
+        RuleService["DynamicRuleService"]
+        CacheService
+
+        RecRepo["RecommendationsRepository && CompositeRecommendationsRepository"]
+        RuleRepo["DynamicRuleRepository"]
+
+        RuleSet[("RecommendationRuleSet (Захардкоженые правила)")]
+
+        Cache["Caffeine Cache"]
+    end
+
+    %% Внешние вызовы 
+    TGUser -->|/recommend| TelegramApi
+    TelegramApi -->|Long Polling| TGListener
+    TGListener --> TGService
+
+    ExtAPI -->|"GET /recommendation {user_id}"| RecController
+    RecController --> RecService
+
+    Manager -->|CRUD /rule| RuleController
+    RuleController --> RuleService
+    RuleController --> CacheService
+
+
+    %% Работа сервисов
+    TGService --> |.getRecommendationsForUser| RecService
+    TGService --> |.findUserByUsername| RecRepo
+
+    RecService --> |Проверяет статические правила| RuleSet
+    RecService -->|"findAll(); incrementHitCount()"| RuleRepo
+    RecService -->|Проверяет правила| RuleEngine
+
+    RuleService -->|Работает с правилами| RuleRepo
+
+    CacheService -->|"clearAllCaches()"| Cache
+
+    RuleEngine -->|Читает данные| RecRepo
+
+    RecRepo -.->|Кеширование| Cache
+
+    %% Работа с БД
+    RecRepo -->|JDBC| H2
+    RuleRepo -->|JPA| PG
+```
