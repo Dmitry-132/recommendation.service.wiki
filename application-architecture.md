@@ -1,3 +1,4 @@
+#Компоненты приложения
 ```mermaid
 flowchart TD
     TGUser["Пользователь (Telegram)"]
@@ -61,7 +62,7 @@ flowchart TD
     RecRepo -->|JDBC| H2
     RuleRepo -->|JPA| PG
 ```
-
+#Работа алгоритма выдачи рекомендаций
 ```mermaid
 flowchart TD
 
