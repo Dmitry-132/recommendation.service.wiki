@@ -23,7 +23,7 @@
 | DB_USER | spring.datasource.username | Логин пользователя БД | postgres |
 | DB_PASSWORD | spring.datasource.password | Пароль пользователя БД | password |
 | TELEGRAM_BOT_USERNAME | telegram.bot.username | Имя Telegram-бота | servise132_bot |
-| TELEGRAM_BOT_TOKEN | telegram.bot.token | Токен Telegram-бота | 8984316182:AAGOWWdeVg7CX1FP1lbABIoD1Rl1btievN8 |
+| TELEGRAM_BOT_TOKEN | telegram.bot.token | Токен Telegram-бота | 8984316182:AAGOW... |
 
 Или их можно прописать в саму команду запуска.
 
