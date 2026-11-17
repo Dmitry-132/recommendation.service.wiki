@@ -77,9 +77,9 @@ flowchart TD
     AddStatic --> LoadDynamic[Загрузить DynamicRule из PostgreSQL]
 
     %% Цикл
-    LoadDynamic --> LoopStart{Есть правила?}
+    LoadDynamic --> LoopStart{Есть не просмотренные правила?}
 
-    LoopStart -->|Да| CheckRule{RuleEngine.isUserMatchesRule?}
+    LoopStart -->|Да| CheckRule{Правило подходит под текущего пользователя?}
     CheckRule -->|Нет| LoopStart
     CheckRule -->|Да| IncHit[Увеличить hit_count]
     IncHit --> AddDynamic[Добавить рекомендацию]
