@@ -66,9 +66,8 @@ flowchart TD
 flowchart TD
 
     StartAPI([Внешний запрос GET /recommendation]) --> GetUser
-    StartTG([Сообщение в Telegram]) --> GetUser
 
-    GetUser[Получить ID пользователя] --> CheckStatic{staticRulesEnabled?}
+    GetUser[Получить данные пользователя] --> CheckStatic{staticRulesEnabled?}
 
     %% Ветка статических правил
     CheckStatic -->|Да| RunStatic[Проверить статические правила]
