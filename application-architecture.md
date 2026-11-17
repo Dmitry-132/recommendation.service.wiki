@@ -61,3 +61,32 @@ flowchart TD
     RecRepo -->|JDBC| H2
     RuleRepo -->|JPA| PG
 ```
+
+```mermaid
+flowchart TD
+
+    StartAPI([Внешний запрос GET /recommendation]) --> GetUser
+    StartTG([Сообщение в Telegram]) --> GetUser
+
+    GetUser[Получить ID пользователя] --> CheckStatic{staticRulesEnabled?}
+
+    %% Ветка статических правил
+    CheckStatic -->|Да| RunStatic[Проверить статические правила]
+    RunStatic --> AddStatic[Добавить подходящие]
+    CheckStatic -->|Нет| LoadDynamic
+
+    AddStatic --> LoadDynamic[Загрузить DynamicRule из PostgreSQL]
+
+    %% Цикл
+    LoadDynamic --> LoopStart{Есть правила?}
+
+    LoopStart -->|Да| CheckRule{RuleEngine.isUserMatchesRule?}
+    CheckRule -->|Нет| LoopStart
+    CheckRule -->|Да| IncHit[Увеличить hit_count]
+    IncHit --> AddDynamic[Добавить рекомендацию]
+    AddDynamic --> LoopStart
+
+    %% Завершение
+    LoopStart -->|Нет| ReturnResult[Вернуть общий список]
+    ReturnResult --> Stop([Конец])
+```
