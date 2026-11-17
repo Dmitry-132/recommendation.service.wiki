@@ -34,7 +34,16 @@
 java -jar target/recommendation-service-0.0.1-SNAPSHOT.jar
 ```
 
-Если вы не создавали файл .env.properties, пропишите данные в конце этой команды через пробел --Свойство:Значение
+Если вы не создавали файл .env.properties, пропишите данные в конце команды запуска через пробел в формате `--свойство=значение`:
+
+```bash
+java -jar target/recommendation-service-0.0.1-SNAPSHOT.jar \
+  --spring.datasource.url={подставляемое значение} \
+  --spring.datasource.username={подставляемое значение} \
+  --spring.datasource.password={подставляемое значение} \
+  --telegram.bot.username={подставляемое значение} \
+  --telegram.bot.token={подставляемое значение}
+```
 
 ## 5. Проверка работоспособности
 После запуска проверьте доступность сервиса:
