@@ -9,9 +9,9 @@ flowchart TD
     TelegramApi("Telegram API")
  
     PG[("PostgreSQL (Rules)")]
-    H2[("H2 (Users and Transactions)")]
 
     subgraph Service["Recommendation Service"]
+        H2[("H2 (Users and Transactions)")]
         TGListener["TelegramBotUpdatesListener"]
         TGService["TelegramBotService"]
         RecController["RecommendationController"]
